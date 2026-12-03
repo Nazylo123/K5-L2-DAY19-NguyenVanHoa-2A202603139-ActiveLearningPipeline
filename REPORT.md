@@ -4,9 +4,9 @@ Giữ các đề mục và điền nội dung vào từng chỗ trống. Nếu c
 
 ## 1. Dữ liệu
 
-- **Weight khởi tạo** …
-- **Số ảnh test và số box theo từng lớp** (`car`, `truck`, `pedestrian`) …
-- **Cách tôi chọn 20 ảnh vòng 0 và lý do** …
+- **Weight khởi tạo:** `yolo26n.pt` cho baseline và cả ba vòng.
+- **Số ảnh test và số box theo từng lớp:** 30 ảnh; `car`: 81, `truck`: 6, `pedestrian`: 8.
+- **Cách tôi chọn 20 ảnh vòng 0 và lý do:** Dùng danh sách 20 ảnh gợi ý bởi `al.py init --seed 42`, phân bố qua nhiều đoạn ghi. …
 - **Quy ước tôi tự thêm khi gán nhãn** (kèm ID ảnh nếu có) …
 
 ## 2. Kết quả từng phase
@@ -15,7 +15,12 @@ Dán bảng từ `results/summary.md` sau khi chạy `python3 tools/al.py summar
 
 **AP50** đo chất lượng phát hiện của từng lớp ở ngưỡng [IoU](docs/GUIDELINE.md#2-cách-vẽ-box) 0,50. **mAP50** là trung bình AP50 của các lớp có nhãn trong bộ test. Dấu `–` nghĩa là chỉ số chưa xác định, chẳng hạn AP50 của một lớp không có nhãn test.
 
-…
+| Model | Ảnh train | mAP50 | Precision | Recall | F1 | AP50 car | AP50 truck | AP50 pedestrian |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| baseline | 0 | 0.554 | 0.735 | 0.758 | 0.746 | 0.796 | 0.157 | 0.708 |
+| round0 | 20 | 0.570 | 0.830 | 0.768 | 0.798 | 0.886 | 0.208 | 0.616 |
+| round1 | 35 | 0.548 | 0.812 | 0.821 | 0.817 | 0.920 | 0.067 | 0.658 |
+| round2 | 50 | 0.601 | 0.779 | 0.853 | 0.814 | 0.884 | 0.208 | 0.709 |
 
 ## 3. Từng vòng active learning
 
@@ -23,8 +28,8 @@ Dùng số ảnh trong `selections/roundN.txt` làm mẫu số. Lấy số box t
 
 | Vòng | Số ảnh đã duyệt / số ảnh được chọn | Số box giữ / chỉnh / đổi lớp / thêm / xóa | ID ảnh bất định tiêu biểu và vì sao model phân vân |
 |---|---:|---|---|
-| round1 | … | … | … |
-| round2 | … | … | … |
+| round1 | 15/15 | 58 / 0 / 0 / 0 / 2 | … |
+| round2 | 15/15 | 33 / 0 / 1 / 3 / 1 | … |
 
 Nếu đã hoàn thành vòng 3, thêm một dòng vào bảng.
 
@@ -42,4 +47,4 @@ Nếu `fn = 0` (bỏ sót) hoặc `fp = 0` (nhận nhầm) trong `metrics.json`,
 ## 5. Giới hạn
 
 - Bộ test 30 ảnh từ ba đoạn ghi giới hạn cách tôi diễn giải kết quả như thế nào? …
-- Tôi dừng ở vòng nào, vì sao và sẽ làm gì nếu có thêm hai giờ? …
+- Tôi dừng ở vòng nào, vì sao và sẽ làm gì nếu có thêm hai giờ? Vòng cuối đã chạy: `round2`. …
